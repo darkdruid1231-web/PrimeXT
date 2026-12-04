@@ -142,7 +142,7 @@ void main()
 #if defined( APPLY_TERRAIN )
 	vec3 N = TerrainMixNormal( u_NormalMap, vec_TexDiffuse, mask0, mask1, mask2, mask3 );
 #else
-	vec3 N = normalmap2D( u_NormalMap, vec_TexDiffuse );
+	vec3 N = normalmap2DWorld( u_NormalMap, vec_TexDiffuse );
 #endif
 #else
 	vec3 N = normalize( var_Normal );
@@ -159,7 +159,7 @@ void main()
 #if defined( APPLY_TERRAIN )
 	vec4 glossmap = TerrainMixGlossmap( u_GlossMap, vec_TexDiffuse, mask0, mask1, mask2, mask3 );
 #else
-	vec4 glossmap = colormap2D( u_GlossMap, vec_TexDiffuse );
+	vec4 glossmap = colormap2DWorld( u_GlossMap, vec_TexDiffuse );
 #endif
 	// get params from texture
 	mat = MaterialFetchTexture( glossmap );
@@ -191,7 +191,7 @@ void main()
 #elif defined( APPLY_TERRAIN )
 	vec4 albedo = TerrainMixDiffuse( u_ColorMap, vec_TexDiffuse, mask0, mask1, mask2, mask3 );
 #else
-	vec4 albedo = colormap2D( u_ColorMap, vec_TexDiffuse );
+	vec4 albedo = colormap2DWorld( u_ColorMap, vec_TexDiffuse );
 #endif
 
 #if defined( HAS_DETAIL )

@@ -18,6 +18,7 @@ GNU General Public License for more details.
 
 #include "const.h"
 #include "mathlib.h"
+#include "stochastic.h"
 
 vec4 detailmap2D(sampler2D tex, vec2 uv)
 {
@@ -39,6 +40,27 @@ vec4 colormap2D(sampler2D tex, vec2 uv)
 {
 	vec4 sample = texture(tex, uv);
 	return vec4(ConvertSRGBToLinear(sample.rgb), sample.a);
+}
+
+// world surfaces: same as above, but with non-repeating sampling when HAS_STOCHASTIC_TILING is defined.
+// Must be called from uniform control flow (uses derivatives).
+vec4 colormap2DWorld(sampler2D tex, vec2 uv)
+{
+#if defined( HAS_STOCHASTIC_TILING )
+	vec4 s = StochasticTexture(tex, uv);
+	return vec4(ConvertSRGBToLinear(s.rgb), s.a);
+#else
+	return colormap2D(tex, uv);
+#endif
+}
+
+vec3 normalmap2DWorld(sampler2D tex, vec2 uv)
+{
+#if defined( HAS_STOCHASTIC_TILING )
+	return normalmapDecode(StochasticTexture(tex, uv));
+#else
+	return normalmap2D(tex, uv);
+#endif
 }
 
 vec4 reflectmap2D( sampler2D tex, vec4 projTC, vec3 N, vec3 fragCoord, float refraction )
@@ -98,9 +120,8 @@ vec3 deluxemap2D( sampler2D tex, const vec2 uv )
 }
 
 // get support for various normalmap encode
-vec3 normalmap2D( sampler2D tex, const vec2 uv )
+vec3 normalmapDecode( vec4 normalmap )
 {
-	vec4 normalmap = texture( tex, uv );
 	vec3 N;
 
 #if defined( NORMAL_AG_PARABOLOID )
@@ -123,6 +144,11 @@ vec3 normalmap2D( sampler2D tex, const vec2 uv )
 	N = normalize( N );
 
 	return N;
+}
+
+vec3 normalmap2D( sampler2D tex, const vec2 uv )
+{
+	return normalmapDecode( texture( tex, uv ));
 }
 
 vec3 normalmap2DLod( sampler2D tex, const vec2 uv, float lod )
