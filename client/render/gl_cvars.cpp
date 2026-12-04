@@ -111,7 +111,7 @@ cvar_t *r_postfx_enable;
 void R_InitializeConVars()
 {
 	// setup some engine cvars for custom rendering
-	r_stochastic_tiling = CVAR_REGISTER("r_stochastic_tiling", "0", FCVAR_ARCHIVE); // non-repeating texture sampling on world surfaces (2 fetches per map)
+	r_stochastic_tiling = CVAR_REGISTER("r_stochastic_tiling", "0", FCVAR_ARCHIVE); // non-repeating sampling: 1 = materials with "stochastic 1", 2 = all world surfaces
 	r_shadows = CVAR_REGISTER("r_shadows", "4", FCVAR_ARCHIVE);
 	r_shadow_split_weight = CVAR_REGISTER("r_pssm_split_weight", "0.9", FCVAR_ARCHIVE);
 	r_pssm_show_split = CVAR_REGISTER("r_pssm_show_split", "0", 0); // debug feature

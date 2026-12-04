@@ -347,6 +347,7 @@ matdesc_t *COM_DefaultMatdesc()
 		defmat.detailmap[0] = '\0';
 		defmat.detailScale[0] = 10.0f;
 		defmat.detailScale[1] = 10.0f;
+		defmat.stochasticTiling = 0;
 		defmat.aberrationScale = 0.0f;
 		defmat.reflectScale = 0.0f;
 		defmat.refractScale = 0.0f;
@@ -442,6 +443,7 @@ void COM_LoadMaterials(const char *path)
 		// set defaults
 		mat->detailScale[0] = 10.0f;
 		mat->detailScale[1] = 10.0f;
+		mat->stochasticTiling = 0;
 		mat->smoothness = DEFAULT_SMOOTHNESS;
 
 		// read opening brace
@@ -506,6 +508,17 @@ void COM_LoadMaterials(const char *path)
 				mat->detailScale = Q_atov2(token);
 				mat->detailScale[0] = bound(0.01f, mat->detailScale[0], 100.0f);
 				mat->detailScale[1] = bound(0.01f, mat->detailScale[0], 100.0f);
+			}
+			else if (!Q_stricmp(token, "stochastic"))
+			{
+				pfile = COM_ParseFile(pfile, token);
+				if (!pfile)
+				{
+					ALERT(at_error, "COM_LoadMaterials: hit EOF while parsing 'stochastic'\n");
+					goto getout;
+				}
+
+				mat->stochasticTiling = Q_atoi(token) != 0;
 			}
 			else if (!Q_stricmp(token, "detailmap"))
 			{

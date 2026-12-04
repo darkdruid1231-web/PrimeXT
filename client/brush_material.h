@@ -36,4 +36,6 @@ typedef struct mbrushmat_s
 	TextureHandle	gl_specular_id;		// specular
 	TextureHandle	gl_glowmap_id;		// self-illuminate parts
 	TextureHandle	gl_heightmap_id;	// parallax bumpmap
+
+	int		stochasticTiling;	// non-repeating sampling, from matdesc_t (not part of the shared prefix)
 } mbrushmaterial_t;

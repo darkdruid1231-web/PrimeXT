@@ -55,6 +55,8 @@ struct matdesc_t
 	char		normalmap[64];
 	char		glossmap[64];
 	char		detailmap[64];
+
+	int		stochasticTiling;	// 1 = sample world textures without visible repetition (needs r_stochastic_tiling)
 };
 
 // matdef is physical properties description

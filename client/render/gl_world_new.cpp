@@ -116,6 +116,7 @@ static void Mod_CopyMaterialDesc( material_t *mat, const matdesc_t *desc )
 	mat->impl->refractScale = desc->refractScale;
 	mat->impl->aberrationScale = desc->aberrationScale;
 	mat->impl->reliefScale = desc->reliefScale;
+	mat->impl->stochasticTiling = desc->stochasticTiling;
 	mat->effects = desc->effects;
 }
 
@@ -903,7 +904,8 @@ static word Mod_ShaderSceneForward( msurface_t *s )
 	}
 
 	// non-repeating sampling of tiled textures (terrain blends layers by itself)
-	if( CVAR_TO_BOOL( r_stochastic_tiling ) && !FBitSet( mat->flags, BRUSH_MULTI_LAYERS ))
+	// r_stochastic_tiling 1: only materials with "stochastic 1", 2: every surface (debug)
+	if( r_stochastic_tiling->value && !FBitSet( mat->flags, BRUSH_MULTI_LAYERS ) && ( r_stochastic_tiling->value >= 2.0f || mat->impl->stochasticTiling ))
 		GL_AddShaderDirective( options, "HAS_STOCHASTIC_TILING" );
 
 	if( !RP_CUBEPASS() && ( FBitSet( mat->flags, BRUSH_HAS_BUMP ) && (CVAR_TO_BOOL( cv_bump ) || FBitSet( mat->flags, BRUSH_LIQUID ))))
@@ -1130,7 +1132,8 @@ static word Mod_ShaderLightForward( CDynLight *dl, msurface_t *s )
 	}
 
 	// non-repeating sampling of tiled textures (terrain blends layers by itself)
-	if( CVAR_TO_BOOL( r_stochastic_tiling ) && !FBitSet( mat->flags, BRUSH_MULTI_LAYERS ))
+	// r_stochastic_tiling 1: only materials with "stochastic 1", 2: every surface (debug)
+	if( r_stochastic_tiling->value && !FBitSet( mat->flags, BRUSH_MULTI_LAYERS ) && ( r_stochastic_tiling->value >= 2.0f || mat->impl->stochasticTiling ))
 		GL_AddShaderDirective( options, "HAS_STOCHASTIC_TILING" );
 
 	if( mirror && glConfig.max_varying_floats > 48 )
