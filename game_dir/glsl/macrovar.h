@@ -24,11 +24,11 @@ GNU General Public License for more details.
 // longer than the texture makes each repeat look slightly different.
 
 #ifndef MACRO_SCALE
-#define MACRO_SCALE		0.17	// noise cells per texture repeat (lower == larger patches)
+#define MACRO_SCALE		0.5	// noise cells per texture repeat (lower == larger patches)
 #endif
 
 #ifndef MACRO_STRENGTH
-#define MACRO_STRENGTH	0.28	// +- brightness variation, 0.0 disables
+#define MACRO_STRENGTH	0.4	// +- brightness variation, 0.0 disables
 #endif
 
 #ifndef MACRO_HUE_SHIFT
