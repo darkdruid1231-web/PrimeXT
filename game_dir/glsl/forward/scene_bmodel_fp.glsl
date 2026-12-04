@@ -24,6 +24,7 @@ GNU General Public License for more details.
 #include "fresnel.h"
 #include "parallax.h"
 #include "material.h"
+#include "macrovar.h"
 #include "fog.h"
 #include "alpha2coverage.h"
 
@@ -179,6 +180,10 @@ void main( void )
 	albedo.a = AlphaSharpening( albedo.a, 0.95 );
 #endif
 	result = albedo;
+
+#if defined( HAS_MACRO_VARIATION )
+	result.rgb *= MacroVariation( var_TexDiffuse.xy );
+#endif
 
 #if defined( HAS_DETAIL )
 #if defined( APPLY_TERRAIN )

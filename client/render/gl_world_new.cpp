@@ -902,6 +902,10 @@ static word Mod_ShaderSceneForward( msurface_t *s )
 			GL_AddShaderDirective( options, "HAS_DETAIL" );
 	}
 
+	// low frequency albedo variation hides tiling of repeated textures (not for terrain, it blends layers already)
+	if( CVAR_TO_BOOL( r_macrovariation ) && !FBitSet( mat->flags, BRUSH_MULTI_LAYERS ))
+		GL_AddShaderDirective( options, "HAS_MACRO_VARIATION" );
+
 	if( !RP_CUBEPASS() && ( FBitSet( mat->flags, BRUSH_HAS_BUMP ) && (CVAR_TO_BOOL( cv_bump ) || FBitSet( mat->flags, BRUSH_LIQUID ))))
 	{
 		// FIXME: all the waternormals should be encoded as first frame
@@ -1124,6 +1128,10 @@ static word Mod_ShaderLightForward( CDynLight *dl, msurface_t *s )
 		if( FBitSet( mat->flags, BRUSH_HAS_DETAIL ) && CVAR_TO_BOOL( r_detailtextures ) && glConfig.max_varying_floats > 48 )
 			GL_AddShaderDirective( options, "HAS_DETAIL" );
 	}
+
+	// low frequency albedo variation hides tiling of repeated textures (not for terrain, it blends layers already)
+	if( CVAR_TO_BOOL( r_macrovariation ) && !FBitSet( mat->flags, BRUSH_MULTI_LAYERS ))
+		GL_AddShaderDirective( options, "HAS_MACRO_VARIATION" );
 
 	if( mirror && glConfig.max_varying_floats > 48 )
 		GL_AddShaderDirective( options, "PLANAR_REFLECTION" );

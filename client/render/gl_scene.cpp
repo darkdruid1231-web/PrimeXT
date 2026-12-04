@@ -105,6 +105,12 @@ void R_CheckChanges(void)
 		settings_changed = true;
 	}
 
+	if (FBitSet(r_macrovariation->flags, FCVAR_CHANGED))
+	{
+		ClearBits(r_macrovariation->flags, FCVAR_CHANGED);
+		settings_changed = true;
+	}
+
 	if (FBitSet(r_fullbright->flags, FCVAR_CHANGED))
 	{
 		ClearBits(r_fullbright->flags, FCVAR_CHANGED);

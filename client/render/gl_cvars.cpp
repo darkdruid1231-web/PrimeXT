@@ -23,6 +23,7 @@ cvar_t *gl_extensions;
 cvar_t *gl_debug_verbose;
 cvar_t *cv_dynamiclight;
 cvar_t *r_detailtextures;
+cvar_t *r_macrovariation;
 cvar_t *r_lighting_ambient;
 cvar_t *r_lightstyle_lerping;
 cvar_t *r_lighting_extended;
@@ -110,6 +111,7 @@ cvar_t *r_postfx_enable;
 void R_InitializeConVars()
 {
 	// setup some engine cvars for custom rendering
+	r_macrovariation = CVAR_REGISTER("r_macrovariation", "0", FCVAR_ARCHIVE); // hide texture tiling with low frequency albedo noise
 	r_shadows = CVAR_REGISTER("r_shadows", "4", FCVAR_ARCHIVE);
 	r_shadow_split_weight = CVAR_REGISTER("r_pssm_split_weight", "0.9", FCVAR_ARCHIVE);
 	r_pssm_show_split = CVAR_REGISTER("r_pssm_show_split", "0", 0); // debug feature

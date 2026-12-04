@@ -20,6 +20,7 @@ GNU General Public License for more details.
 #include "terrain.h"
 #include "parallax.h"
 #include "material.h"
+#include "macrovar.h"
 
 // texture units
 #if defined( APPLY_TERRAIN )
@@ -200,6 +201,10 @@ void main()
 #else
 	albedo.rgb *= detailmap2D( u_DetailMap, var_TexDetail ).rgb * DETAIL_SCALE;
 #endif
+#endif
+
+#if defined( HAS_MACRO_VARIATION )
+	albedo.rgb *= MacroVariation( var_TexDiffuse.xy );
 #endif
 
 	vec3 light = u_LightDiffuse * DLIGHT_SCALE;	// light color
